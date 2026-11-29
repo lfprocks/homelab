@@ -1,0 +1,74 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate-889b8b3
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: neuralmarket-job
+        k8s.lfp.rocks/service: "neuralmarket"
+        k8s.lfp.rocks/version: "sha-889b8b3"
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      # worker-04 has crashed before; a long run is better off elsewhere.
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [the-intersect-worker-04]}
+                  - {key: node-role.kubernetes.io/control-plane, operator: DoesNotExist}
+      containers:
+        - name: neuralmarket
+          image: git.intersect.computer/neuralmarket/neuralmarket:sha-889b8b3
+          # Applies migration 005 (drops the empty company_tags and tag_runs tables).
+          args: ["db", "migrate"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: neuralmarket-postgres-app
+                  key: uri
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://alloy.grafana.svc.cluster.local:4318"
+            - name: HOME
+              value: /tmp
+          envFrom:
+            - secretRef:
+                name: neuralmarket-env-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: config
+              mountPath: /etc/neuralmarket
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: neuralmarket-config
