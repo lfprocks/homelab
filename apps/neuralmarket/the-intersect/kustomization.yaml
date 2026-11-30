@@ -20,7 +20,7 @@ resources:
   # Batch b1342: the 1,342 large- and mid-cap companies not yet processed.
   - jobs/b1342-1-download.yaml
   - jobs/b1342-2-chunk.yaml
-  # - jobs/b1342-3-embed.yaml
+  - jobs/b1342-3-embed.yaml
   # - jobs/b1342-4-store.yaml
   # - jobs/b1342-5-extract-lines.yaml
 
