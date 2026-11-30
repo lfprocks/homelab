@@ -22,7 +22,7 @@ resources:
   - jobs/b1342-2-chunk.yaml
   - jobs/b1342-3-embed.yaml
   - jobs/b1342-4-store.yaml
-  # - jobs/b1342-5-extract-lines.yaml
+  - jobs/b1342-5-extract-lines.yaml
 
 configMapGenerator:
   - name: neuralmarket-config
