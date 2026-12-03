@@ -19,6 +19,10 @@ metadata:
     # Cloudflare, so letsencrypt-prod needs a Cloudflare DNS-01 solver
     # (selector dnsZones: [lfp.rocks]) — see certmanager config.
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    # ECDSA P-384 leaf keys (cert-manager's default is RSA 2048). P-384 is
+    # the CNSA floor; 256-bit curves and RSA 2048 are interim only.
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
 spec:
   gatewayClassName: cilium
   addresses:
@@ -59,6 +63,9 @@ metadata:
   namespace: cilium-ingress
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    # See internal-gateway-http: P-384 leaf keys instead of the RSA 2048 default.
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
 spec:
   gatewayClassName: cilium
   addresses:
