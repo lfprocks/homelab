@@ -1,4 +1,4 @@
-age.agekey
+*.agekey
 # Python bytecode
 __pycache__/
 *.pyc
