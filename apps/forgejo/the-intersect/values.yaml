@@ -4,6 +4,13 @@ global:
 ## @param replicaCount number of replicas for the deployment
 replicaCount: 1
 
+# Restart Forgejo when the Pocket-ID client secret changes. It is read only by
+# the configure-gitea init container, which re-applies the OAuth source on
+# start, so name it explicitly rather than relying on reloader auto-discovery.
+deployment:
+  annotations:
+    secret.reloader.stakater.com/reload: "forgejo-pocket-id"
+
 # Forgejo's gitea-shared-storage PVC is ReadWriteOnce, so two pods can never
 # hold it at once. The chart defaults to RollingUpdate with maxSurge 100% and
 # maxUnavailable 0, which is the one combination guaranteed to deadlock on RWO:

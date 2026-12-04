@@ -15,6 +15,9 @@ spec:
       version: 16.6.0
   interval: 1m0s
   values:
+    # Restart when a referenced Secret changes (e.g. oauth2-proxy rotation).
+    annotations:
+      reloader.stakater.com/auto: "true"
     ollama:
       enabled: false
     pipelines:
