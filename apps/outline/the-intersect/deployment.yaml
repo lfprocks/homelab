@@ -6,6 +6,9 @@ metadata:
   namespace: outline
   labels:
     app.kubernetes.io/name: outline
+  annotations:
+    # Restart when a referenced Secret changes (e.g. OIDC secret rotation).
+    reloader.stakater.com/auto: "true"
 spec:
   replicas: 1
   # RWO ceph-block PVC for local file storage -> never run two pods at once.

@@ -23,6 +23,9 @@ metadata:
     app: *name
     # Pocket-ID login via the oauth2-proxy sidecar (components/oauth2-proxy).
     oauth2.lfp.rocks/inject: "true"
+  annotations:
+    # Restart when a referenced Secret changes (e.g. oauth2-proxy rotation).
+    reloader.stakater.com/auto: "true"
 spec:
   replicas: 1
   revisionHistoryLimit: 10
