@@ -31,8 +31,8 @@ jobs:
       - name: Install zizmor
         env:
           # renovate: datasource=github-release-attachments depName=zizmorcore/zizmor
-          ZIZMOR_VERSION: v1.30.1
-          ZIZMOR_SHA256: e65324f4430c2717591937edcec90ccbefaf14c174f8ec9415e03ca875b46e1a
+          ZIZMOR_VERSION: v1.33.1
+          ZIZMOR_SHA256: 3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
         run: |
           f="zizmor-x86_64-unknown-linux-gnu.tar.gz"
           curl -sfLO "https://github.com/zizmorcore/zizmor/releases/download/${ZIZMOR_VERSION}/${f}"
