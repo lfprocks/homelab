@@ -7,7 +7,14 @@ data:
   # Seasonal sections now show and hide by date on their own (SEASONS in
   # lib/sections.ts in lfpweather.com). DISABLED_SECTIONS hides a section
   # whatever the season; ENABLED_SECTIONS shows one out of season.
-  DISABLED_SECTIONS: ""
+  #
+  # power-breakdown: the upstream power-grid API key is no longer accepted
+  # (401), so the section only ever errored.
+  # solar-batteries: the collector host for those sensors is offline, the
+  # query API returns points: null for an empty range, and the section's
+  # chart dereferenced it, failing the whole page. Re-enable once the
+  # collector is back and the frontend guards against null points.
+  DISABLED_SECTIONS: "power-breakdown,solar-batteries"
   FORECAST_INFERENCE_API_BASE_URL: https://${SUB_COMBAT_PILGRIM}.${DOMAIN_COMMON_STAR}
   # The AskBar route handler proxies chat to the broker over in-cluster DNS.
   BROKER_URL: http://lfpweather-broker.lfpweather.svc.cluster.local
