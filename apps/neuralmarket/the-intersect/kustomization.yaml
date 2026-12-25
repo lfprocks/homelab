@@ -17,8 +17,10 @@ resources:
   # - jobs/b500-5-extract-lines.yaml
   # One-shot schema migration (completed 2026-11-29: migration 005 applied).
   # - jobs/db-migrate-889b8b3.yaml
-  # One-shot schema migration 006 (market data tables for the web frontend).
-  - jobs/db-migrate-1bfd496.yaml
+  # One-shot schema migration (completed 2026-12-25: migration 006 applied).
+  # - jobs/db-migrate-1bfd496.yaml
+  # One-shot price history since 2025-01-02 (hours: the price plan allows about 5 calls a minute).
+  - jobs/prices-backfill-1bfd496.yaml
   # Batch b1342: the 1,342 large- and mid-cap companies (completed 2026-12-03).
   # - jobs/b1342-1-download.yaml
   # - jobs/b1342-2-chunk.yaml
