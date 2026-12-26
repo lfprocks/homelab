@@ -34,7 +34,7 @@ spec:
           containers:
             - name: push
               # Only needs ssh and sha256sum; alpine/git ships both.
-              image: alpine/git:v2.52.0@sha256:4a0e72d49596a1f5d3701aeedafdadc5c0da4062be4657c7bdc4017387f591cc
+              image: alpine/git:v2.56.1@sha256:9715cfe170c5ace9f686bf65e325bca30296b8ad7ba20a910e4db2df17a224d5
               command: ["/bin/sh", "/app/push_cert.sh"]
               env:
                 - name: HOME
